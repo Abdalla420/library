@@ -12,6 +12,13 @@ html, body {
     box-sizing: border-box;
     background-color: #e8e8e8;
 }
+.container :nth-child(2) {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    position: relative;
+}
 .title {
     padding: 50px;
     max-height: 30px;
@@ -25,14 +32,78 @@ html, body {
     font-size: 3rem;
 }
 .card {
-    padding: 2rem;
-    max-width: 350px;
+    padding: 1.5rem;
+    margin-top: 10px;
+    max-width: 340px;
     height: 300px;
     background-color: white;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    gap: 10px;
     border-radius: 10px;
-    box-shadow: 1px 1px 9px gray;
+    box-shadow: 0px 1px 5px gray;
+    color: rgb(112, 111, 111);
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+.bookTitle {
+    font-size: 2rem;
+    align-self: center;
+    font-weight: 550;
+}
+.line {
+    border-top: 2px solid #bbb;
+}
+#show-dialog {
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    padding: 15px 30px;
+    max-width: 100px;
+    border-radius: 40px;
+    font-size: 2rem;
+    text-align: center;
+    color: white;
+    outline: none;
+    border: none;
+    background-color: rgb(97, 97, 97);
+    box-shadow: 0px 2px 5px gray;
+}
+#show-dialog:active {
+    background-color: #1A3867;
+}
+#dialog {
+    padding: 1.25rem 2rem;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    border: 3px solid gray;
+    border-radius: 20px;
+}
+#dialog-title {
+    margin: 0;
+    text-align: center;
+    color: rgb(112, 111, 111);
+    font-size: 2rem;
+    padding: 0px 50px;
+}
+#book-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 1.5rem;
+}
+#book-form label:not(:nth-child(4)) {   
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+#book-form label:nth-child(5) {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    font-size: 1rem;
 }
