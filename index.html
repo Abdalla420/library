@@ -11,8 +11,37 @@
         <div class="title">
             <div>Book Library</div>
         </div>
-        <div class="display"></div>
+        <div class="display">
+             
+        </div>
     </div>
+    <dialog id="dialog">
+        <h1 id="dialog-title">New Book</h1>
+        <form id="book-form" method="dialog">
+            <label>
+                Title:
+                <input type="text" required>
+            </label>
+            <label>
+                Author:
+                <input type="text" required>
+            </label>
+            <label>
+                Genre:
+                <input type="text" required>
+            </label>
+            <label>
+                Read:
+                <input type="checkbox" required>
+            </label>
+            <label>
+                <input type="submit" required value="Add Book">
+            </label>
+        </form>
+    </dialog>
+    <div>
+        <button id="show-dialog" type="button">+</button>
+    </div>     
     <script src="script.js"></script>
 </body>
 </html>
