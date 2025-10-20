@@ -1,4 +1,5 @@
 const myLibrary = [];
+let displayAll = 0;
 
 function Book(title, author, genre, read) {
     this.title = title;
@@ -15,8 +16,13 @@ function addBookToLibrary(title, author, genre, read) {
 
 
 function displayBooks() {
-    for(let i = 0; i < myLibrary.length; i++) {
-        createElements(myLibrary[i]);
+    if(displayAll == 0) {
+        for(let i = 0; i < myLibrary.length; i++) {
+            createElements(myLibrary[i]);
+        }
+        displayAll = 1;
+    }else {
+        createElements(myLibrary[myLibrary.length-1]);
     }
 }
 
@@ -45,26 +51,51 @@ function createElements(Book) {
     read1.className = "read";
     read1.textContent = `${Book.read? "Already read ✅":"Not read yet ❌"}`;
 
-
     const id1 = document.createElement("span");
     id1.className = "id";
     id1.textContent = `ID/${Book.id}`;
+
+    const readBtn = document.createElement("button");
+    readBtn.className = "readBtn";
+    readBtn.textContent = `Mark as ${Book.read? "Unread":"Read"}`;
 
     card.append(title1, line, author1, genre1, read1, id1);
     parent.appendChild(card);
 }
 
-addBookToLibrary('Dune', 'Frank Herbert', 'Sci-Fi', true);
-addBookToLibrary('The Hobbit', 'J.R.R. Tolkien', 'Fantasy', false);
-displayBooks();
 
 const showBtn = document.querySelector("#show-dialog");
 const dialog = document.querySelector("#dialog");
-
+const addTitle = document.querySelector("#addTitle");
+const addAuthor = document.querySelector("#addAuthor");
+const addGenre = document.querySelector("#addGenre");
+const addRead = document.querySelector("#addRead");
+const submitBtn = document.querySelector("#submitBtn");
+const closeBtn = document.querySelector("#closeBtn");
+const form = document.querySelector('#book-form');
 showBtn.addEventListener("click", () => {
     dialog.showModal();
 })
 
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const newTitle = addTitle.value;
+    const newAuthor = addAuthor.value;
+    const newGenre = addGenre.value;
+    const newRead = addRead.checked;
+    addBookToLibrary(newTitle, newAuthor, newGenre, newRead);
+    displayBooks();
+    dialog.close();
+})
+
+closeBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    dialog.close();
+})
+
+addBookToLibrary('Dune', 'Frank Herbert', 'Sci-Fi', true);
+addBookToLibrary('The Hobbit', 'J.R.R. Tolkien', 'Fantasy', false);
+displayBooks();
 
 
 

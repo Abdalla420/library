@@ -17,27 +17,28 @@
     </div>
     <dialog id="dialog">
         <h1 id="dialog-title">New Book</h1>
-        <form id="book-form" method="dialog">
+        <form id="book-form">
             <label>
                 Title:
-                <input type="text" required>
+                <input id="addTitle" type="text" required>
             </label>
             <label>
                 Author:
-                <input type="text" required>
+                <input id="addAuthor" type="text" required>
             </label>
             <label>
                 Genre:
-                <input type="text" required>
+                <input id="addGenre" type="text" required>
             </label>
             <label>
                 Read:
-                <input type="checkbox" required>
+                <input id="addRead" type="checkbox">
             </label>
             <label>
-                <input type="submit" required value="Add Book">
+                <input id="submitBtn" type="submit" value="Add Book">
             </label>
         </form>
+        <button id="closeBtn" type="button">x</button>
     </dialog>
     <div>
         <button id="show-dialog" type="button">+</button>
