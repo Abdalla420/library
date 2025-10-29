@@ -55,14 +55,35 @@ function createElements(Book) {
     id1.className = "id";
     id1.textContent = `ID/${Book.id}`;
 
+    const deleteBtn = document.createElement("btton");
+    deleteBtn.className = "deleteBtn";
+    deleteBtn.textContent = "🗑️ Delete";
+    
     const readBtn = document.createElement("button");
     readBtn.className = "readBtn";
     readBtn.textContent = `Mark as ${Book.read? "Unread":"Read"}`;
 
-    card.append(title1, line, author1, genre1, read1, id1);
+    const buttons = document.createElement("div");
+    buttons.className = "buttons";
+    buttons.append(deleteBtn, readBtn);
+
+    card.append(title1, line, author1, genre1, read1, id1, buttons);
     parent.appendChild(card);
 }
+function toggleRead() {
+    const markAs = document.querySelector(".readBtn");
+    markAs.addEventListener("click", () => {
+        if (Book.read == false){
+            Book.read == true;
+            readBtn.textContent = `Mark as ${Book.read? "Unread":"Read"}`;
+        }else {
+            Book.read == false;
+            readBtn.textContent = `Mark as ${Book.read? "Unread":"Read"}`;
+        }
+        displayBooks();
+    })
 
+}
 
 const showBtn = document.querySelector("#show-dialog");
 const dialog = document.querySelector("#dialog");
