@@ -1,5 +1,5 @@
 const myLibrary = [];
-let displayAll = 0;
+
 
 function Book(title, author, genre, read) {
     this.title = title;
@@ -14,24 +14,29 @@ function addBookToLibrary(title, author, genre, read) {
     myLibrary.push(newBook);
 }
 
-
-function displayBooks() {
-    if(displayAll == 0) {
-        for(let i = 0; i < myLibrary.length; i++) {
-            createElements(myLibrary[i]);
-        }
-        displayAll = 1;
-    }else {
-        createElements(myLibrary[myLibrary.length-1]);
+function displayOnly() {
+  for (let i = 0; i < myLibrary.length; i++) {
+    const id = myLibrary[i].id;
+    const existing = document.querySelector(`.display [data-id="${id}"]`);
+    if (!existing) {
+      // createCard appends the card to the .display container
+      createCard(myLibrary[i]);
+    } else {
+      // optional: update fields if data changed (not required now)
+      // existing.querySelector('.read').textContent = myLibrary[i].read ? 'Already read ✅' : 'Not read yet ❌';
     }
+  }
 }
 
-function createElements(Book) {
+
+function createCard(Book) {
+    
     const parent = document.querySelector(".display");
 
     const card = document.createElement("div");
     card.className = "card";
-
+    card.dataset.id = Book.id;
+    
     const title1 = document.createElement("span");
     title1.className = "bookTitle";
     title1.textContent = Book.title;
@@ -55,7 +60,7 @@ function createElements(Book) {
     id1.className = "id";
     id1.textContent = `ID/${Book.id}`;
 
-    const deleteBtn = document.createElement("btton");
+    const deleteBtn = document.createElement("button");
     deleteBtn.className = "deleteBtn";
     deleteBtn.textContent = "🗑️ Delete";
     
@@ -68,55 +73,83 @@ function createElements(Book) {
     buttons.append(deleteBtn, readBtn);
 
     card.append(title1, line, author1, genre1, read1, id1, buttons);
+
     parent.appendChild(card);
+
+    readBtn.addEventListener("click", (e) => {
+    const cardEl = e.currentTarget.closest(".card");
+    if (!cardEl) return;
+
+    const id = cardEl.dataset.id;
+    const bookObj = myLibrary.find(b => b.id === id);
+    if (!bookObj) {
+        console.warn('Book not found for id', id);
+        return;
+    }
+
+    bookObj.read = !bookObj.read;
+
+    const readSpan = cardEl.querySelector('.read');
+    if (readSpan) readSpan.textContent = bookObj.read ? 'Already read ✅' : 'Not read yet ❌';
+
+    e.currentTarget.textContent = bookObj.read ? 'Mark as Unread' : 'Mark as Read';
+
+    try { localStorage.setItem('myLibrary', JSON.stringify(myLibrary)); } catch (err) { /* ignore */ }
+    });
+
+    deleteBtn.addEventListener('click', (e) => {
+    const cardEl = e.currentTarget.closest('.card');
+    if (!cardEl) return;
+
+    const id = cardEl.dataset.id;
+    const idx = myLibrary.findIndex(b => b.id === id);
+    if (idx !== -1) {
+        myLibrary.splice(idx, 1); // remove from data
+    } else {
+        console.warn('Book id not found in myLibrary:', id);
+    }
+
+    cardEl.remove(); // remove from DOM
+
+    try { localStorage.setItem('myLibrary', JSON.stringify(myLibrary)); } catch (err) { /* ignore */ }
+    });
 }
-function toggleRead() {
-    const markAs = document.querySelector(".readBtn");
-    markAs.addEventListener("click", () => {
-        if (Book.read == false){
-            Book.read == true;
-            readBtn.textContent = `Mark as ${Book.read? "Unread":"Read"}`;
-        }else {
-            Book.read == false;
-            readBtn.textContent = `Mark as ${Book.read? "Unread":"Read"}`;
-        }
-        displayBooks();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const showBtn = document.querySelector("#show-dialog");
+    const dialog = document.querySelector("#dialog");
+    const addTitle = document.querySelector("#addTitle");
+    const addAuthor = document.querySelector("#addAuthor");
+    const addGenre = document.querySelector("#addGenre");
+    const addRead = document.querySelector("#addRead");
+    const submitBtn = document.querySelector("#submitBtn");
+    const closeBtn = document.querySelector("#closeBtn");
+    const form = document.querySelector('#book-form');
+    showBtn.addEventListener("click", () => {
+        dialog.showModal();
     })
 
-}
-
-const showBtn = document.querySelector("#show-dialog");
-const dialog = document.querySelector("#dialog");
-const addTitle = document.querySelector("#addTitle");
-const addAuthor = document.querySelector("#addAuthor");
-const addGenre = document.querySelector("#addGenre");
-const addRead = document.querySelector("#addRead");
-const submitBtn = document.querySelector("#submitBtn");
-const closeBtn = document.querySelector("#closeBtn");
-const form = document.querySelector('#book-form');
-showBtn.addEventListener("click", () => {
-    dialog.showModal();
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const newTitle = addTitle.value;
+        const newAuthor = addAuthor.value;
+        const newGenre = addGenre.value;
+        const newRead = addRead.checked;
+        addBookToLibrary(newTitle, newAuthor, newGenre, newRead);
+        const newBook = myLibrary[myLibrary.length - 1];
+        createCard(newBook);
+        dialog.close();
+        })
+    closeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        dialog.close();
+    })
 })
 
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const newTitle = addTitle.value;
-    const newAuthor = addAuthor.value;
-    const newGenre = addGenre.value;
-    const newRead = addRead.checked;
-    addBookToLibrary(newTitle, newAuthor, newGenre, newRead);
-    displayBooks();
-    dialog.close();
-})
-
-closeBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    dialog.close();
-})
 
 addBookToLibrary('Dune', 'Frank Herbert', 'Sci-Fi', true);
 addBookToLibrary('The Hobbit', 'J.R.R. Tolkien', 'Fantasy', false);
-displayBooks();
+displayOnly();
 
 
 
@@ -130,13 +163,3 @@ displayBooks();
 // const book8 = new Book('The Martian', 'Andy Weir', 'Sci-Fi', true);
 // const book9 = new Book('It', 'Stephen King', 'Horror', false);
 // const book10 = new Book('The Name of the Wind', 'Patrick Rothfuss', 'Fantasy', false);
-// createElements(book1);
-// createElements(book2);
-// createElements(book3);
-// createElements(book4);
-// createElements(book5);
-// createElements(book6);
-// createElements(book7);
-// createElements(book8);
-// createElements(book9);
-// createElements(book10);
